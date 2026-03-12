@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ champion.name }}</title>
+</head>
+<body>
+    <h1>{{ champion.name }}</h1>
+
+    <p><a href="{% url 'champion_list' %}">Back to Champions</a></p>
+    <p><a href="{% url 'home' %}">Back Home</a></p>
+
+    <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/{{ champion.riot_id }}_0.jpg"
+         alt="{{ champion.name }}"
+         width="250">
+
+    <h2>Common Build</h2>
+
+    {% if common_build %}
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <div>
+                <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ common_build.item1.riot_id }}.png" width="64">
+                <p>{{ common_build.item1.name }}</p>
+            </div>
+            <div>
+                <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ common_build.item2.riot_id }}.png" width="64">
+                <p>{{ common_build.item2.name }}</p>
+            </div>
+            <div>
+                <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ common_build.item3.riot_id }}.png" width="64">
+                <p>{{ common_build.item3.name }}</p>
+            </div>
+            <div>
+                <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ common_build.item4.riot_id }}.png" width="64">
+                <p>{{ common_build.item4.name }}</p>
+            </div>
+            <div>
+                <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ common_build.item5.riot_id }}.png" width="64">
+                <p>{{ common_build.item5.name }}</p>
+            </div>
+            <div>
+                <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ common_build.item6.riot_id }}.png" width="64">
+                <p>{{ common_build.item6.name }}</p>
+            </div>
+        </div>
+    {% else %}
+        <p>No common build has been added for this champion yet.</p>
+    {% endif %}
+</body>
+</html>

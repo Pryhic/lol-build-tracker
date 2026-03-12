@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Champions</title>
+</head>
+<body>
+    <h1>All Champions</h1>
+
+    <p><a href="{% url 'home' %}">Back Home</a></p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        {% for champion in champions %}
+            <div style="width: 120px; text-align: center;">
+                <a href="{% url 'champion_detail' champion.id %}">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/{{ champion.riot_id }}_0.jpg"
+                         alt="{{ champion.name }}"
+                         width="100">
+                    <p>{{ champion.name }}</p>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

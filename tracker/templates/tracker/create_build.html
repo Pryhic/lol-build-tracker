@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Build</title>
+</head>
+<body>
+    <h1>Create a Custom Build</h1>
+
+    <p><a href="{% url 'home' %}">Back Home</a></p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Build</button>
+    </form>
+</body>
+</html>

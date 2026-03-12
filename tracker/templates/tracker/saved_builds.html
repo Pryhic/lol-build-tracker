@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Saved Builds</title>
+</head>
+<body>
+    <h1>Saved Custom Builds</h1>
+
+    <p><a href="{% url 'home' %}">Back Home</a></p>
+
+    {% for build in builds %}
+        <div style="margin-bottom: 30px; border: 1px solid black; padding: 10px;">
+            <h2>{{ build.build_name }}</h2>
+            <p><strong>Champion:</strong> {{ build.champion.name }}</p>
+            <ol>
+                <li>{{ build.item1.name }}</li>
+                <li>{{ build.item2.name }}</li>
+                <li>{{ build.item3.name }}</li>
+                <li>{{ build.item4.name }}</li>
+                <li>{{ build.item5.name }}</li>
+                <li>{{ build.item6.name }}</li>
+            </ol>
+            <p><strong>Created:</strong> {{ build.created_at }}</p>
+        </div>
+    {% empty %}
+        <p>No custom builds have been saved yet.</p>
+    {% endfor %}
+</body>
+</html>

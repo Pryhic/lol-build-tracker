@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>League Build Tracker</title>
+</head>
+<body>
+    <h1>League of Legends Character Build Tracker</h1>
+
+    <p>Welcome to the build tracker website.</p>
+
+    <ul>
+        <li><a href="{% url 'champion_list' %}">View All Champions</a></li>
+        <li><a href="{% url 'create_build' %}">Create a Custom Build</a></li>
+        <li><a href="{% url 'saved_builds' %}">View Saved Builds</a></li>
+        <li><a href="/admin/">Admin Panel</a></li>
+    </ul>
+
+    <hr>
+
+    <p>
+        This project isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+    </p>
+</body>
+</html>
