@@ -12,15 +12,47 @@
         <div style="margin-bottom: 30px; border: 1px solid black; padding: 10px;">
             <h2>{{ build.build_name }}</h2>
             <p><strong>Champion:</strong> {{ build.champion.name }}</p>
-            <ol>
-                <li>{{ build.item1.name }}</li>
-                <li>{{ build.item2.name }}</li>
-                <li>{{ build.item3.name }}</li>
-                <li>{{ build.item4.name }}</li>
-                <li>{{ build.item5.name }}</li>
-                <li>{{ build.item6.name }}</li>
-            </ol>
+
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px;">
+                <div style="text-align: center;">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ build.item1.riot_id }}.png" width="64" alt="{{ build.item1.name }}">
+                    <p>{{ build.item1.name }}</p>
+                </div>
+
+                <div style="text-align: center;">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ build.item2.riot_id }}.png" width="64" alt="{{ build.item2.name }}">
+                    <p>{{ build.item2.name }}</p>
+                </div>
+
+                <div style="text-align: center;">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ build.item3.riot_id }}.png" width="64" alt="{{ build.item3.name }}">
+                    <p>{{ build.item3.name }}</p>
+                </div>
+
+                <div style="text-align: center;">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ build.item4.riot_id }}.png" width="64" alt="{{ build.item4.name }}">
+                    <p>{{ build.item4.name }}</p>
+                </div>
+
+                <div style="text-align: center;">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ build.item5.riot_id }}.png" width="64" alt="{{ build.item5.name }}">
+                    <p>{{ build.item5.name }}</p>
+                </div>
+
+                <div style="text-align: center;">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/15.21.1/img/item/{{ build.item6.riot_id }}.png" width="64" alt="{{ build.item6.name }}">
+                    <p>{{ build.item6.name }}</p>
+                </div>
+            </div>
+
             <p><strong>Created:</strong> {{ build.created_at }}</p>
+
+            <p>
+                <a href="{% url 'delete_build' build.id %}"
+                   onclick="return confirm('Are you sure you want to delete this build?');">
+                    Delete Build
+                </a>
+            </p>
         </div>
     {% empty %}
         <p>No custom builds have been saved yet.</p>

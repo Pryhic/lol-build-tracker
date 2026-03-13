@@ -46,3 +46,9 @@ def create_build(request):
 def saved_builds(request):
     builds = CustomBuild.objects.all().order_by('-created_at')
     return render(request, 'tracker/saved_builds.html', {'builds': builds})
+
+#allows deletion of a build
+def delete_build(request, build_id):
+    build = get_object_or_404(CustomBuild, id=build_id)
+    build.delete()
+    return redirect('saved_builds')

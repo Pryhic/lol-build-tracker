@@ -7,4 +7,5 @@ urlpatterns = [
     path('champion/<int:champion_id>/', views.champion_detail, name='champion_detail'),
     path('create-build/', views.create_build, name='create_build'),
     path('saved-builds/', views.saved_builds, name='saved_builds'),
+    path('delete-build/<int:build_id>/', views.delete_build, name='delete_build'),
 ]
